@@ -1,0 +1,48 @@
+---
+filename = "themes/Orikalk {{ theme.name }} {{ mode.name }}.conf"
+matrix = ["theme", "mode"]
+---
+{% set accent = gold if mode.identifier == "dark" else blue %}
+## name: Orikalk {{ theme.name }} {{ mode.name }}
+## author: Orikalk
+## license: MIT
+## upstream: https://raw.githubusercontent.com/orikalk/kitty/master/themes/Orikalk%20{{ theme.name }}%20{{ mode.name }}.conf
+## blurb: Gold-accented {{ mode.identifier }} theme on {{ theme.name | lower }} surfaces.
+
+foreground {{ text.hex }}
+background {{ base.hex }}
+selection_foreground {{ base.hex }}
+selection_background {{ accent.hex }}
+
+cursor {{ accent.hex }}
+cursor_text_color {{ base.hex }}
+
+scrollbar_handle_color {{ overlay2.hex }}
+scrollbar_track_color {{ surface1.hex }}
+
+url_color {{ accent.hex }}
+
+active_border_color {{ accent.hex }}
+inactive_border_color {{ overlay0.hex }}
+bell_border_color {{ gold.hex }}
+
+wayland_titlebar_color system
+macos_titlebar_color system
+
+active_tab_foreground {{ crust.hex }}
+active_tab_background {{ accent.hex }}
+inactive_tab_foreground {{ text.hex }}
+inactive_tab_background {{ mantle.hex }}
+tab_bar_background {{ crust.hex }}
+
+mark1_foreground {{ base.hex }}
+mark1_background {{ purple.hex }}
+mark2_foreground {{ base.hex }}
+mark2_background {{ accent.hex }}
+mark3_foreground {{ base.hex }}
+mark3_background {{ green.hex }}
+
+{% for c in ansi.values() | sort(attribute="normal.code") %}
+color{{ c.normal.code }} {{ c.normal.hex }}
+color{{ c.bright.code }} {{ c.bright.hex }}
+{% endfor %}
